@@ -1,0 +1,204 @@
+/* --- 明るくかわいい森のテーマ --- */
+:root {
+    --text-main: #3d3b36;
+    --text-muted: #646059;
+    --card-bg: rgba(255, 255, 255, 0.85); /* 半透明の白で明るくふんわり */
+    --accent: #ff8c42; /* 温かみのあるオレンジ */
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* 丸みのあるかわいい日本語フォントと、ポップな英字フォント */
+    font-family: 'Nunito', 'Kiwi Maru', sans-serif; 
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden; /* モモンガが飛んで画面外に出るため必須 */
+}
+
+/* 森の背景レイヤー */
+.forest-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('bg.png'); /* C:\Users\k-nakamura\.gemini\antigravity\brain\... で生成した画像をローカルにコピーして利用 */
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    z-index: -2;
+    filter: brightness(1.1) contrast(0.95) opacity(0.85); /* 少し明るくふんわりさせる */
+    background-color: #f0f8f0; /* 画像読み込み前や余白用の明るいグリーン */
+}
+
+/* 飛んでいくモモンガのシルエットレイヤー */
+.flying-momonga {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    background-image: url('flying.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6; /* 少し透かす */
+    /* 白背景のシルエット画像を背景と馴染ませる（白い部分を透明化） */
+    mix-blend-mode: multiply; 
+    left: -100px;
+}
+
+/* アニメーション1：左上から右下へ */
+.anim-1 {
+    top: 15%;
+    animation: flyRightDown 12s linear infinite;
+}
+
+/* アニメーション2：少し下を時間差で飛ぶ */
+.anim-2 {
+    top: 60%;
+    width: 50px; /* 少し小さめ */
+    height: 50px;
+    animation: flyRightUp 18s linear infinite 7s;
+}
+
+@keyframes flyRightDown {
+    0% { transform: translate(0, 0) rotate(20deg); left: -100px; }
+    100% { transform: translate(120vw, 30vh) rotate(20deg); left: 100%; }
+}
+
+@keyframes flyRightUp {
+    0% { transform: translate(0, 0) rotate(-10deg); left: -100px; }
+    100% { transform: translate(120vw, -20vh) rotate(-10deg); left: 100%; }
+}
+
+/* メインコンテンツコンテナ */
+.content-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+/* ヒーローセクション */
+.hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.hero.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.icon-wrapper {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.2rem;
+    border-radius: 50%;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 10px 25px var(--shadow), 0 0 0 6px rgba(255, 255, 255, 0.5);
+}
+
+.profile-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.name {
+    font-size: 2.2rem;
+    color: #4a4538;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.9);
+}
+
+.title {
+    font-family: 'Nunito', sans-serif;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    background: rgba(255,255,255,0.8);
+    display: inline-block;
+    padding: 0.3rem 1.2rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+/* カードセクション */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 30px var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    /* カーソルを乗せたときのアニメーション用に設定を引き継ぐ */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+    font-size: 1.3rem;
+    color: #5c5545;
+    margin-bottom: 1rem;
+    border-bottom: 2px dashed rgba(255, 140, 66, 0.3);
+    padding-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.emoji {
+    font-size: 1.5rem;
+}
+
+.content-body p {
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.content-body p:last-child {
+    margin-bottom: 0;
+}
+
+.content-body strong {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* フッター */
+footer {
+    text-align: center;
+    color: #646059;
+    font-size: 0.9rem;
+    margin-top: 4rem;
+    padding-bottom: 2rem;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+}

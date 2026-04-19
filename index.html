@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モモンガのポートフォリオ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 森の背景レイヤー -->
+    <div class="forest-background"></div>
+    
+    <!-- 飛んでいくモモンガのシルエット -->
+    <div class="flying-momonga anim-1"></div>
+    <div class="flying-momonga anim-2"></div>
+
+    <div class="content-wrapper">
+        <header class="hero fade-in">
+            <div class="icon-wrapper">
+                <img src="icon.png" alt="モモンガのアイコン" class="profile-icon">
+            </div>
+            <h1 class="name">モモンガ</h1>
+            <p class="title">デジタルマーケター</p>
+        </header>
+
+        <main>
+            <section class="card fade-in">
+                <h2><span class="emoji">🤝</span> わたしについて</h2>
+                <div class="content-body">
+                    <p><strong>得意なこと：</strong> 人と人をつなげること。<br>
+                    <strong>興味があること：</strong> web3の世界です。</p>
+                    <p>何からも支配されず、人と人が直接つながって、価値や通貨、あるいはデータをやり取りできる世界が生まれることに、とてもワクワクしています！</p>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2><span class="emoji">🤖</span> AIとの向き合い方</h2>
+                <div class="content-body">
+                    <p>私にとってAIは<strong>「頼れるパートナー」</strong>のような存在です。</p>
+                    <p>今後は自身の分身を複数作って分業していきたいです。モモンガ1stからモモンガ5thまで、モモンガが5匹いたら楽しいですし、モモンガ5は「五人目の人格」として様々な活躍をしてくれるはずです。</p>
+                </div>
+            </section>
+
+            <section class="card fade-in">
+                <h2><span class="emoji">🚀</span> この授業での挑戦</h2>
+                <div class="content-body">
+                    <p>AIエージェントを使えるようになって、自分の思い描いたものをすぐに実行できるようになることを目指しています。</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Momonga. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- スクロールアニメーション用スクリプト -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            elements.forEach(el => observer.observe(el));
+            
+            setTimeout(() => {
+                const hero = document.querySelector('.hero');
+                if(hero) hero.classList.add('visible');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
